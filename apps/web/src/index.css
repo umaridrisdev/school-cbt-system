@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@media print {
+  @page results-landscape {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .results-print-sheet {
+    page: results-landscape;
+  }
+
+  .results-print-sheet thead {
+    display: table-header-group;
+  }
+
+  .results-print-sheet tr {
+    break-inside: avoid;
+  }
+}

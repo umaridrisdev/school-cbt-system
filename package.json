@@ -1,0 +1,32 @@
+{
+  "name": "school-cbt-system",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @cbt/api",
+    "dev:test": "npm run dev:test -w @cbt/api",
+    "dev:web": "npm run dev -w @cbt/web",
+    "build": "npm run build -w @cbt/web",
+    "start": "npm run start -w @cbt/api",
+    "db:migrate": "npm run db:migrate -w @cbt/api",
+    "db:deploy": "npm run db:deploy -w @cbt/api",
+    "db:deploy:test": "node apps/api/scripts/deploy-test-migrations.mjs",
+    "db:seed": "npm run db:seed -w @cbt/api",
+    "typecheck": "npm run typecheck -w @cbt/api && npm run typecheck -w @cbt/web",
+    "test": "npm run test -w @cbt/api",
+    "test:test": "node apps/api/scripts/test-with-test-db.mjs",
+    "test:https": "npm exec -w @cbt/api -- tsx ../../scripts/test/verify-https-test.mts",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:admin": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test/create-admin.ps1",
+    "pilot:seed": "npm run db:seed-pilot -w @cbt/api --",
+    "pilot:verify": "npm run pilot:verify -w @cbt/api --",
+    "pilot:load": "node scripts/pilot/load-test.mjs",
+    "pilot:stress:monitored": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pilot/run-monitored-stress.ps1",
+    "admin:reset": "npm run admin:reset -w @cbt/api --",
+    "e2e:phase6": "npm exec -w @cbt/api -- tsx ../../scripts/e2e-phase6-flow.ts"
+  }
+}

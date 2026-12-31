@@ -1,0 +1,3 @@
+ALTER TABLE "Exam" ADD COLUMN "objectiveDrawCount" INTEGER;
+ALTER TABLE "Attempt" ADD COLUMN "ipAddress" TEXT;
+ALTER TABLE "Attempt" ADD COLUMN "tabLeaveCount" INTEGER NOT NULL DEFAULT 0;

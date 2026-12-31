@@ -1,0 +1,6 @@
+ALTER TYPE "AttemptStatus" ADD VALUE IF NOT EXISTS 'VOIDED';
+
+ALTER TABLE "Attempt"
+  ADD COLUMN "voidReason" TEXT,
+  ADD COLUMN "voidedAt" TIMESTAMP(3),
+  ADD COLUMN "voidedById" TEXT;
